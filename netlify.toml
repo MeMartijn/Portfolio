@@ -1,0 +1,4 @@
+# Netlify serves the files in this folder as they are. There is nothing to build.
+[build]
+  command = "echo 'Nothing to build'"
+  publish = "."
