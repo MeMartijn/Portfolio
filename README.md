@@ -44,6 +44,6 @@ Then open http://localhost:8000.
 
 ## Publish
 
-The site runs on Netlify. Every push to `master` goes live within a few minutes. `netlify.toml` tells Netlify there is nothing to build.
+The site runs on Netlify. Every push to `master` goes live within a few minutes. `netlify.toml` lists the files that Netlify copies to the website. New pages are included by themselves, new folders need to be added there.
 
 The fonts are Albert Sans, Young Serif and Gochi Hand. Their licenses are in `fonts/LICENSE.txt`.
