@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <filter id="wobble" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <rect width="400" height="400" fill="#BCE3CB"/>
+  <path fill="#5DB98A" transform="translate(14 13)" d="M92 60L308 52L318 344L100 352Z"/>
+  <path filter="url(#wobble)" fill="none" stroke="#1b1730" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" d="M92 60L308 52L318 344L100 352Z M126 122l16 18l28-36 M196 122L280 118 M126 196l36 36 M162 196l-36 36 M196 212L280 210 M126 292l16 18l28-36 M196 294L282 290"/>
+</svg>

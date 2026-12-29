@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The spec-driven bet, Martijn Schouten</title>
+  <meta name="description" content="What happened when our team at Altura stopped writing code and started writing specs: the process, what broke and whether you should copy it.">
+  <link rel="canonical" href="https://martijn.me/spec-driven-bet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The spec-driven bet, Martijn Schouten">
+  <meta property="og:description" content="What happened when our team at Altura stopped writing code and started writing specs: the process, what broke and whether you should copy it.">
+  <meta property="og:url" content="https://martijn.me/spec-driven-bet.html">
+  <meta property="og:image" content="https://martijn.me/images/cto-breakfast.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/touch-icon.png">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <noscript><style>.needs-js { display: none !important; }</style></noscript>
+</head>
+<body>
+  <header class="story-top">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="logo" href="index.html" aria-label="Martijn, home">martijn</a>
+        <div class="links"><a href="index.html#tidbits">All tidbits</a></div>
+      </nav>
+      <div class="title">
+        <div>
+          <h1>The <span>spec-driven</span> bet</h1>
+          <p>What happened when our team at Altura stopped writing code and started writing specs.</p>
+        </div>
+        <img src="drawings/mug.svg" alt="" width="330" height="340">
+      </div>
+    </div>
+  </header>
+
+  <main class="story section">
+    <div class="wrap columns">
+      <dl class="narrow facts sticky">
+        <div><dt>When</dt><dd>21 April 2026</dd></div>
+        <div><dt>Where</dt><dd>Snowflake, Amsterdam</dd></div>
+        <div><dt>For</dt><dd>CTOs and founding engineers at the CTO Network breakfast</dd></div>
+        <div><dd><a href="https://luma.com/april-breakfast">Event page on Luma</a></dd></div>
+      </dl>
+      <article class="wide">
+          <p class="big">“Traditional software development is not allowed.”</p>
+          <p>That message landed in our Slack on a Friday in January 2026. From then on, Altura's engineers specified features, reviewed them and shipped them. Claude Code wrote the code.</p>
+          <img class="photo" src="images/cto-breakfast.jpg" alt="Martijn at the lectern in front of a full room, next to a slide that says: Our engineers don't write code. They specify it, review it, and ship it." width="1700" height="1133">
+
+          <h2>Why we made the bet</h2>
+          <p>We had a six-year-old codebase full of custom services, and we had already decided to rebuild the product. Around the same time, Claude Code became good enough to use for real work. If we were ever going to try this, it was then.</p>
+
+          <h2>How a feature got built</h2>
+          <ol>
+            <li><strong>Product wrote a brief.</strong> It came from user calls, internal discussions and a bit of AI. There was no rigorous process for this step yet.</li>
+            <li><strong>One engineer took the lead.</strong> They owned the feature from start to finish and split it into issues.</li>
+            <li><strong>Every issue became a spec.</strong> We used GitHub Spec Kit: the user problem, scope, requirements, API contracts and a plan.</li>
+            <li><strong>People reviewed the spec.</strong> Product and domain experts did this on GitHub, before any code existed.</li>
+            <li><strong>Claude Code built it.</strong> With the spec done, this took a fraction of the time spent on the feature.</li>
+            <li><strong>Experts reviewed the code.</strong> Then it deployed to staging automatically.</li>
+          </ol>
+          <p>Bugs took a lighter track: fix it with Claude Code directly, or assign the issue to a bot.</p>
+
+          <h2>What broke: code review</h2>
+          <p>Agents opened pull requests faster than people could read them, so review became the bottleneck.</p>
+          <p>We wrote down our code patterns and architecture rules, and built Skills that enforced them before a PR was opened. Then we stacked three AI reviewers: GitHub Copilot for single lines, Cursor Bugbot one level up and Devin for the architecture. That left the big decisions to the humans, and review kept up again.</p>
+
+          <h2>What else changed</h2>
+          <dl class="changes">
+            <div><dt>Four repos became one</dt><dd>One engineer shipped a feature across frontend, backend and infra, and Claude Code had to see all of it.</dd></div>
+            <div><dt>Engineers left their own domain</dt><dd>Claude handled the language specifics and tests caught the mistakes. Weekly retros absorbed the frustration of fishing in each other's pond.</dd></div>
+            <div><dt>Interviews changed</dt><dd>Take-homes were gone. Candidates whiteboarded an architecture with us, then paired with the coding agent of their choice.</dd></div>
+            <div><dt>Tools had to work with AI</dt><dd>We moved from Jira to Linear for the integrations, and MCP support weighed heavily in every new purchase.</dd></div>
+            <div><dt>Figma lost its throne</dt><dd>Designs became component updates plus markdown that describes behavior. This hand-off was still unfinished when I gave the talk.</dd></div>
+          </dl>
+
+          <h2>Did it work?</h2>
+          <p>We opened about three times as many pull requests. Then we merged our repos and the count dropped, since a feature no longer needed a separate PR in each one.</p>
+          <figure class="chart">
+            <figcaption><strong>Pull requests opened per week at Altura</strong><span id="readout">Busiest week: 68</span></figcaption>
+            <div class="groups" role="img" aria-label="Bar chart of pull requests per week. Average 15 before the mandate, 49 after it and 29 after the move to one repo.">
+              <div class="group before" style="--weeks: 10">
+                <div class="bars">
+                  <i style="--n: 1" data-week="17 Nov"></i>
+                  <i style="--n: 19" data-week="24 Nov"></i>
+                  <i style="--n: 7" data-week="1 Dec"></i>
+                  <i style="--n: 15" data-week="8 Dec"></i>
+                  <i style="--n: 23" data-week="15 Dec"></i>
+                  <i style="--n: 7" data-week="22 Dec"></i>
+                  <i style="--n: 4" data-week="29 Dec"></i>
+                  <i style="--n: 19" data-week="5 Jan"></i>
+                  <i style="--n: 31" data-week="12 Jan"></i>
+                  <i style="--n: 23" data-week="19 Jan"></i>
+                </div>
+                <b>15</b> before the mandate
+              </div>
+              <div class="group" style="--weeks: 8">
+                <div class="bars">
+                  <i style="--n: 42" data-week="26 Jan"></i>
+                  <i style="--n: 45" data-week="2 Feb"></i>
+                  <i style="--n: 39" data-week="9 Feb"></i>
+                  <i style="--n: 31" data-week="16 Feb"></i>
+                  <i style="--n: 46" data-week="23 Feb"></i>
+                  <i style="--n: 68" data-week="2 Mar"></i>
+                  <i style="--n: 55" data-week="9 Mar"></i>
+                  <i style="--n: 62" data-week="16 Mar"></i>
+                </div>
+                <b>49</b> after the mandate
+              </div>
+              <div class="group" style="--weeks: 4">
+                <div class="bars">
+                  <i style="--n: 28" data-week="23 Mar"></i>
+                  <i style="--n: 33" data-week="30 Mar"></i>
+                  <i style="--n: 27" data-week="6 Apr"></i>
+                  <i style="--n: 27" data-week="13 Apr"></i>
+                </div>
+                <b>29</b> after moving to one repo
+              </div>
+            </div>
+            <p class="note">Weekly averages, November 2025 to April 2026. The first group includes Christmas, so take it with a grain of salt.</p>
+            <details><summary>See the numbers</summary><p>17 Nov: 1, 24 Nov: 19, 1 Dec: 7, 8 Dec: 15, 15 Dec: 23, 22 Dec: 7, 29 Dec: 4, 5 Jan: 19, 12 Jan: 31, 19 Jan: 23, 26 Jan: 42, 2 Feb: 45, 9 Feb: 39, 16 Feb: 31, 23 Feb: 46, 2 Mar: 68, 9 Mar: 55, 16 Mar: 62, 23 Mar: 28, 30 Mar: 33, 6 Apr: 27, 13 Apr: 27. Total: 652.</p></details>
+          </figure>
+
+          <h2>Should you do this?</h2>
+          <p>Don't just copy what we did. We were in the middle of a rebuild, with a small team that agreed on the plan. That helped a lot.</p>
+          <div class="careful">
+            <p>I'd be more careful if you have:</p>
+            <ul>
+              <li>15 years of legacy</li>
+              <li>lots of microservices</li>
+              <li>lots of external integrations</li>
+              <li>no mandate to enforce AI</li>
+            </ul>
+          </div>
+          <p class="big">Our standards didn't change.<br>Our speed did.</p>
+          <p>Tried this with your own team, or want the slides? <a href="https://www.linkedin.com/in/martijn-schouten/">Message me on LinkedIn</a>.</p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
