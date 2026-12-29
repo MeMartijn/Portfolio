@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martijn Schouten, AI engineer</title>
+  <meta name="description" content="AI engineer at Adyen. Talks, videos, papers and other tidbits about AI engineering, spec-driven development and what breaks in production.">
+  <link rel="canonical" href="https://martijn.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Martijn Schouten, AI engineer">
+  <meta property="og:description" content="AI engineer at Adyen. Talks, videos, papers and other tidbits about AI engineering, spec-driven development and what breaks in production.">
+  <meta property="og:url" content="https://martijn.me/">
+  <meta property="og:image" content="https://martijn.me/images/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="images/touch-icon.png">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <noscript><style>.needs-js { display: none !important; }</style></noscript>
+</head>
+<body>
+  <header class="hero tone" id="top">
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="logo" href="#top" aria-label="Martijn, back to top">martijn</a>
+        <div class="links">
+          <a href="#tidbits">Tidbits</a>
+          <a href="#series">Series</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="question">
+        <h1>Hi, I'm Martijn.</h1>
+        <p class="answer" aria-hidden="true"><span id="answer">I'm an AI engineer at Adyen, working on AI in payments.</span></p>
+        <p class="screen-reader" id="answer-spoken" aria-live="polite">I'm an AI engineer at Adyen, working on AI in payments.</p>
+        <button class="pill needs-js" id="ask" type="button">Ask again</button>
+        <p class="why needs-js">Same question, different answer. That's what working with LLMs is like.</p>
+      </div>
+    </div>
+    <div class="pair" aria-hidden="true">
+      <svg id="left" viewBox="0 0 400 600">
+        <filter id="wobble-left" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <path class="shape" transform="translate(16 18)" d="M-60 240 L250 160 Q276 154 283 180 L336 390 Q342 416 316 422 L6 500 Q-20 506 -26 480 L-84 268 Q-88 246 -60 240Z"/>
+        <path class="line" filter="url(#wobble-left)" d="M-60 240 L250 160 Q276 154 283 180 L336 390 Q342 416 316 422 L6 500 Q-20 506 -26 480 L-84 268 Q-88 246 -60 240Z M-74 306 L298 210 M-62 356 L310 258 M60 440 L150 416 M180 130 q34 -40 76 0 M150 96 q64 -72 136 0 M120 62 q96 -104 196 0"/>
+      </svg>
+      <svg id="right" viewBox="0 0 400 600">
+        <filter id="wobble-right" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="21"/>
+          <feDisplacementMap in="SourceGraphic" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <path class="shape" transform="translate(16 18)" d="M122 170 a108 108 0 1 0 216 0 a108 108 0 1 0 -216 0 M42 380 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 M234 460 a96 96 0 1 0 192 0 a96 96 0 1 0 -192 0"/>
+        <path class="line" filter="url(#wobble-right)" d="M122 170 a108 108 0 1 0 216 0 a108 108 0 1 0 -216 0 M272.4 136.4 A47.599999999999994 47.599999999999994 0 1 0 272.4 203.6 M168.8 157.4 h72.8 M168.8 182.6 h64.39999999999999 M42 380 a78 78 0 1 0 156 0 a78 78 0 1 0 -156 0 M150 356 A34 34 0 1 0 150 404 M76 371 h52 M76 389 h46 M234 460 a96 96 0 1 0 192 0 a96 96 0 1 0 -192 0 M365.2 431.2 A40.8 40.8 0 1 0 365.2 488.8 M276.4 449.2 h62.4 M276.4 470.8 h55.199999999999996"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="tidbits">
+      <div class="wrap columns">
+        <div class="narrow intro sticky">
+          <h2>Tidbits</h2>
+          <p>Talks, videos, a podcast and things I wrote.</p>
+          <div class="filters needs-js" role="group" aria-label="Filter tidbits">
+            <button type="button" data-show="all" aria-pressed="true">Everything</button>
+            <button type="button" data-show="talk" aria-pressed="false">Talks</button>
+            <button type="button" data-show="video" aria-pressed="false">Videos</button>
+            <button type="button" data-show="podcast" aria-pressed="false">Podcasts</button>
+            <button type="button" data-show="writing" aria-pressed="false">Writing</button>
+          </div>
+        </div>
+        <div class="wide">
+          <a class="tidbit featured" data-kind="video" href="https://www.youtube.com/watch?v=1baBYc3waiE">
+            <img src="drawings/duck.svg" alt="" width="320" height="300">
+            <div>
+              <p class="meta"><span>27 December 2026</span><span>Video, 15 min</span></p>
+              <h3>The traditional software engineer is dead</h3>
+              <p>Shili Li sat down with Egor Grishechko and me to talk about where our jobs are going. My take: the PMs are safer than we are.</p>
+            </div>
+          </a>
+
+          <!-- Add new tidbits here, newest first. The README explains how. -->
+          <a class="tidbit" data-kind="writing" href="https://www.linkedin.com/posts/martijn-schouten_day-50-wrapping-up-after-49-lessons-activity-7526199508288843776-uJqA">
+            <img src="drawings/moustache.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>November 2026</span><span>LinkedIn post</span></p>
+              <h3>Day 50: Wrapping up</h3>
+              <p>What 50 lessons did on LinkedIn, in numbers. Finished six months and one moustache later than planned.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="talk" href="https://luma.com/nzfxxumh">
+            <img src="drawings/checklist.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>17 June 2026</span><span>Talk in Amsterdam</span></p>
+              <h3>Does your AI actually work?</h3>
+              <p>An evening on running LLM evals in production, with Rogério Chaves and the lovely team of LangWatch. Part of Amsterdam Tech Week.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="talk" href="spec-driven-bet.html">
+            <img src="drawings/coffee.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>21 April 2026</span><span>Talk in Amsterdam</span></p>
+              <h3>The spec-driven bet</h3>
+              <p>For the CTO Network, at Snowflake. How our team at Altura stopped writing code, started writing specs, and what broke.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="writing" href="https://www.linkedin.com/feed/update/urn:li:activity:7450815477792067584/">
+            <img src="drawings/die.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>17 April 2026</span><span>LinkedIn post</span></p>
+              <h3>AI engineering is a new discipline</h3>
+              <p>Day 1 of the series: why the same prompt gives you a different answer every time, and what that does to your job.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="talk" href="https://amsterdam.aitinkerers.org/p/ai-tinkerers-amsterdam-november-2025-edition">
+            <img src="drawings/gauge.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>11 November 2025</span><span>Talk in Amsterdam</span></p>
+              <h3>LLM evaluations at Altura</h3>
+              <p>AI Tinkerers Amsterdam, hosted at Mindspace. Evaluating AI output is by far the hardest part of my job, so that is what I talked about.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="video" href="https://www.youtube.com/watch?v=tEv6JplYfjw">
+            <img src="drawings/speech-bubbles.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>1 August 2023</span><span>Panel in Dutch, 53 min</span></p>
+              <h3 lang="nl">AI en bidmanagement: de toekomst van aanbestedingen winnen</h3>
+              <p>Will ChatGPT win your tenders? I was a guest on Altura's panel. Less than two years later I worked there.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="podcast" href="https://open.spotify.com/episode/2iXLyuqn2Z6NJpjKqWsmkC">
+            <img src="drawings/whisky.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>21 July 2023</span><span>Podcast, 72 min</span></p>
+              <h3>Zillennials talking work-life balance</h3>
+              <p>Guest on Tipsy Talk, about having a full-time job as AI lead and a whisky startup on the side.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="video" href="https://www.youtube.com/watch?v=bhS9y0BcbVw">
+            <img src="drawings/burger.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>29 September 2022</span><span>Video, 30 min</span></p>
+              <h3>Lunch &amp; learn: AI for software developers</h3>
+              <p>A talk for my colleagues at Lifely, recorded two months before ChatGPT came out.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="writing" href="https://doi.org/10.1007/978-3-031-08473-7_17">
+            <img src="drawings/diagram.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>June 2022</span><span>Paper, Springer</span></p>
+              <h3>Preprocessing requirements documents for automatic UML modelling</h3>
+              <p>My research from Leiden University, published at NLDB 2022 with Guus Ramackers and Suzan Verberne.</p>
+            </div>
+          </a>
+
+          <a class="tidbit" data-kind="writing" href="https://ieeexplore.ieee.org/document/9643623/">
+            <img src="drawings/prototype.svg" alt="" width="116" height="116">
+            <div>
+              <p class="meta"><span>December 2021</span><span>Paper, IEEE</span></p>
+              <h3>From prose to prototype</h3>
+              <p>Describe the software you need in plain language and get a working web prototype back. A proof of concept from Leiden, years before anyone called it vibe coding.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section series tone" id="series">
+      <div class="wrap columns">
+        <div class="narrow">
+          <h2>50 days of AI engineering</h2>
+          <p>One core principle per lesson, from how LLMs work to keeping them fast and affordable. I wrote it because I wish it had existed when I started. The 50 days took me well over six months.</p>
+          <a class="pill" href="https://www.linkedin.com/feed/update/urn:li:activity:7450815477792067584/">Start at day 1</a>
+        </div>
+        <ul class="lessons">
+          <li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7450815477792067584/"><b>Day 1</b> AI vs. regular software</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-2-how-llms-actually-work-llms-are-activity-7451200364600717312-prCg"><b>Day 2</b> How LLMs actually work</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-10-structured-output-one-of-the-activity-7454110786534232064-iajK"><b>Day 10</b> Structured output</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-14-prompt-versioning-and-management-activity-7457700857384599552-s4su"><b>Day 14</b> Prompt versioning and management</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-18-vector-databases-once-youre-activity-7460970717006716928-dwxh"><b>Day 18</b> Vector databases</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-23-from-chains-to-agents-a-single-activity-7467847744829837312-ztcM"><b>Day 23</b> From chains to agents</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-24-tool-use-and-function-calling-activity-7468194877944655873-kyrL"><b>Day 24</b> Tool use and function calling</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-33-llm-metrics-that-matter-after-activity-7474721602358837248-s3pX"><b>Day 33</b> LLM metrics that matter</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-46-fine-tuning-in-production-yesterday-activity-7513825805404127232-ufS6"><b>Day 46</b> Fine-tuning in production</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-47-ai-safety-and-guardrails-deploying-activity-7514206946825060352-gF5U"><b>Day 47</b> AI safety and guardrails</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-48-streaming-and-generative-ux-activity-7515294018843504640-SbRa"><b>Day 48</b> Streaming and generative UX</a></li>
+          <li><a href="https://www.linkedin.com/posts/martijn-schouten_day-49-latency-and-cost-optimization-activity-7515663961023959040-0H3p"><b>Day 49</b> Latency and cost optimization</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="wrap columns">
+        <div class="narrow sticky">
+          <img class="portrait" src="images/martijn-schouten.jpg" alt="Martijn Schouten, smiling, with round glasses and a moustache" width="1000" height="666" loading="lazy">
+        </div>
+        <div class="wide">
+          <h2>I teach AI models how to behave</h2>
+          <p>I do that at Adyen in Amsterdam. Before that I built the AI features at the core of Altura's product. A big part of that job was making sure they still worked after we swapped the model underneath.</p>
+          <p>I started well before ChatGPT. I helped Dutch newspapers spell names that had only ever been written in Arabic, Russian or Ukrainian. I co-founded WhiskyWhy, which picked your whisky by asking how you drink your coffee.</p>
+          <p>Some things didn't stick. In 2017 I co-founded a social travel planner for public transport, and we never got people to keep using it. Two years later, a lot of the features we had thought up were in the NS app. I'm still proud of that prototype.</p>
+          <p>I live in Alkmaar, a bit north of Amsterdam.</p>
+          <h3>A few places I've worked and studied</h3>
+          <dl class="jobs">
+            <div><dt>Adyen</dt><dd>AI engineer, working on AI in payments.</dd></div>
+            <div><dt>Altura</dt><dd>Senior AI engineer. AI assistants and agentic workflows for bid teams, from first prototype to production.</dd></div>
+            <div><dt>Lifely and AIAIAI</dt><dd>AI architect, then team lead, then head of AI. Clients called me to figure out what to do with AI, and then I helped build it.</dd></div>
+            <div><dt>WhiskyWhy</dt><dd>Co-founder and CTO. I built the taste quiz, the algorithms and everything around them from scratch.</dd></div>
+            <div><dt>Radboud University</dt><dd>Data engineer on Transcriptor.nl, the tool newspapers use to spell foreign names in Dutch.</dd></div>
+            <div><dt>Leiden University</dt><dd>Master in ICT in Business, cum laude. Before that, Information Science in Amsterdam, with minors in AI and privacy.</dd></div>
+          </dl>
+          <p>There's more. <a href="https://www.linkedin.com/in/martijn-schouten/">The full list is on LinkedIn</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <img src="drawings/microphone.svg" alt="" width="190" height="238">
+      <div>
+        <h2>Want me at your event?</h2>
+        <p>I talk about evals, spec-driven development and what breaks in production.</p>
+        <div class="buttons">
+          <a class="pill dark" href="https://www.linkedin.com/in/martijn-schouten/">Message me on LinkedIn</a>
+          <a href="https://github.com/memartijn">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

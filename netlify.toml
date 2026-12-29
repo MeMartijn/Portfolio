@@ -1,0 +1,5 @@
+# There is nothing to build. This only copies the site into the folder that Netlify publishes,
+# so the README and this file stay off the website. Add new folders to the list.
+[build]
+  command = "mkdir -p build && cp -r *.html style.css script.js favicon.* drawings fonts images build/"
+  publish = "build"
